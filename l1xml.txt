@@ -1,0 +1,62 @@
+
+<!-- API (Application Programming Interface)
+
+=>XML (eXtensible Markup Language)
+
+eXtensible = Extend our notaion
+Markup = Write using Markup 
+Language =  Create your own document 
+
+XML is not all the same HTML. But both are Markup Lamguage
+XML is used to describe data. HTML is used to display data.
+XML must define custom rules(tags). HTML has pre-defined rules(tags).
+
+describe = XML design to described data and to focus on what data is
+display = HTML was designed to display data and to focus on what data is
+
+=> XML
+Need to enclose name of key within double quotes (should not use single quotes)
+
+eg, Element
+<markup>Something here</markup>
+
+eg.attribute
+<markup title="info">Something here</markup>
+
+
+Product List                                        Root Element (parent Eleement)
+    Product                                             Child of Root Element (Child Element)    
+        Name                                                child element (Root Node)
+        Description                                         child element (Root Node)
+        Price                                               child element (Root Node)
+
+
+    Product                                             Child of Root Element (Child Element)    
+        Name                                                child element (Root Node)
+        Description                                         child element (Root Node)
+        Price                                               child element (Root Node)
+    
+
+    Product                                             Child of Root Element (Child Element)    
+        Name                                                child element (Root Node)
+        Description                                         child element (Root Node)
+        Price                                               child element (Root Node)
+
+
+=> Example 
+
+    Jetbrain
+        Webstom Editor
+            Webstom
+            HTML/CSS/JS Support
+            $100
+
+
+        Phostrom Editor
+            Phostrom
+            php Support  
+            $150      
+
+
+
+-->

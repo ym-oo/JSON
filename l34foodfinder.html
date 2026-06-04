@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Food finder</title>
+
+    <style type="text/css">
+        body{
+            background-color: #f4f4f4;
+
+            display: flex;
+            justify-content: center;
+
+        }
+
+        .container{
+            max-width: 60vw;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        button{
+            font-size: 14px;
+            padding: 8px 10px;
+
+            margin: 0;
+
+            cursor: pointer;
+        }
+
+        .displayone{
+            width: 70%;
+        }
+
+        .displayone img{
+            width: 200px;
+            border: 5px solid #fff;
+        }
+
+        .displayone p{
+            text-align: justify;
+        }
+
+        .displaytwo{
+            display: grid;
+            grid-template-columns: repeat(5,1fr);
+            gap: 20px;
+        }
+
+        .displaytwo .foodresult{
+            width: 150px;
+            height: 150px;
+            text-align: center;
+            cursor: pointer;
+
+            position: relative;
+        }
+
+        .displaytwo .foodresult img{
+            width: 100%;
+            border: 4px solid #fff;
+        }
+
+        .displaytwo .foodresult .foodinfo{
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            color: #fff;
+
+            position: absolute;
+            left: 0;
+            top: 0;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            opacity: 0;
+
+            transition: all 0.3s ease-in-out;
+        }
+
+        .foodresult .foodinfo:hover{
+            opacity: 1;
+        }
+            
+        
+
+        .search {
+
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .search input[type='text']{
+            width: 400px;
+            padding: 10px 0 10px 30px;
+        }
+
+        .search i{
+            position: absolute;
+            top: 12px;
+            left: 5px;
+        }
+
+        .search .searchBtn{
+            padding: 10px;
+            border: none;
+            outline: none;
+
+            background-color: #000;
+            color: #fff;
+        }
+      
+
+
+    </style>
+
+    
+</head>
+<body>
+
+    <div class="container">
+        <h1>Food Finder</h1>
+
+        <div class="search">
+            <form action="" method="" id="form" class="form">
+                <div class="form-group">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search Meal" autocomplete="off">
+                    <button type="submit" class="searchBtn" id="searchBtn">Search</button>
+                </div>
+            </form>
+        </div>
+
+        <button type="button" id="random-btn" class="random-btn"> Get Random Food</button>
+
+
+        <div id="header">
+
+        </div>
+
+        <div class="displayone" id="displayone"></div>
+        <div class="displaytwo" id="displaytwo"></div>
+    </div>
+
+    
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" type="text/javascript"></script>
+     <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script type="text/javascript">
+
+        // Get UI
+
+        const getRandomBtn = document.getElementById('random-btn');
+        const getHeader = document.getElementById('header');
+        const getDisplayOne = document.getElementById('displayone');
+        const getDisplayTwo = document.getElementById('displaytwo');
+        const getSearchBar = document.getElementById('searchInput');
+        const getform = document.getElementById('form');
+
+        getRandomBtn.addEventListener('click',getRandomFood);
+        getform.addEventListener('submit',searchFood);
+
+        
+
+        function getRandomFood(){
+            // console.log('hay');
+            // clear display two result
+            getDisplayTwo.innerHTML="";
+
+            // Lookuo a single random meal
+            const url = "https://www.themealdb.com/api/json/v1/1/random.php";
+
+            fetch(url)
+                .then(response =>response.json())
+                    .then(data=>{
+                        console.log(data);
+                        console.log(typeof data);
+
+                        const food = data.meals[0];
+                        // console.log(food);
+
+                        foodsettertodom(food);
+                    }).catch(err=>console.log(err));
+        }
+
+        
+
+
+
+        function searchFood(e){
+            e.preventDefault();
+
+            // clear display one result
+            getDisplayOne.innerHTML="";
+
+            let getval = getSearchBar.value;
+            
+
+
+            if(getval.trim()){
+
+                const uri = `https://www.themealdb.com/api/json/v1/1/search.php?s=${getval}`;
+
+                $.ajax({
+                    method:"Get",
+                    url:uri,
+                    dataType:'json'
+                }).done(data=>{
+                    // console.log(data);
+                    
+                    if(data.meals === null){
+                        getHeader.innerHTML = `<p>There is no data. Please Try again.</p>`
+                    }else{
+                        getDisplayTwo.innerHTML = data.meals.map(food=>`
+                        <div class="foodresult">
+                            <img src="${food.strMealThumb}" alt="${food.strMeal}" />
+                            <div class="foodinfo" data-idmeal=${food.idMeal}>
+                                <h4>${food.strMeal}</h4>
+                            </div>
+                        </div>
+                        
+                        `).join('');
+                    }
+                }).fail(()=>console.log("error"));
+
+                getSearchBar.value="";
+                getSearchBar.focus();
+
+            }else{
+                window.alert("Please enter a search value!!!")
+            }
+
+            getDisplayTwo.addEventListener('click',function(e){
+                // console.log(e.target);
+
+                // console.log(e.composedPath());
+
+                const getfoodinfo = e.composedPath().find(item=>{
+                    // console.log(item);
+                    // console.log(item.classList);
+
+                    if(item.classList){
+                        return item.classList.contains('foodinfo');
+                    }else{
+                        return false;
+                    }
+                })
+
+                // console.log(getfoodinfo);
+
+                if(getfoodinfo){
+                    const getidmeal = getfoodinfo.getAttribute('data-idmeal');
+
+                    getfoodbyid(getidmeal);
+
+                }
+
+
+            });
+
+            // Food by id
+
+            function getfoodbyid(id){
+
+                let url = `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`;
+
+                axios({
+                    method:"GET",
+                    url:url,
+                }).then(response =>{
+                    // console.log(response);
+
+                    const getfood = response.data.meals[0];
+                    foodsettertodom(getfood);
+
+
+                }).catch(err=>console.log(err));
+            }
+
+            
+            
+
+            
+        }
+
+        function foodsettertodom(food){
+
+            // console.log(food);
+
+            const ingredients = [];
+
+            for(let x = 1 ; x <= 20 ; x++ ){
+                // console.log(x);
+
+                // ingredients.push(`${food[`strIngredient${x}`]} = ${food[`strMeasure${x}`]}`);
+
+                if(food[`strIngredient${x}`]){
+                    ingredients.push(`${food[`strIngredient${x}`]} = ${food[`strMeasure${x}`]}`);
+                }
+            }
+
+            // console.log(ingredients);
+
+            getDisplayOne.innerHTML = `
+                            <h3>${food.strMeal}</h3>
+                            <img src="${food.strMealThumb}" alt="${food.strMeal}" />
+
+                            <ul class="list-group">
+                                <li>${food.strArea}</li>
+                            </ul>
+
+                            <div>
+                                <p>${food.strInstructions}</p>
+                                <h3>Main Ingredients</h3>
+                                
+                                <ol>
+                                    ${ingredients.map(ingredient=>`<li>${ingredient}</li>`).join('')} 
+                                </ol>
+                            </div>
+                        `
+        }
+        
+    </script>
+    
+</body>
+</html>

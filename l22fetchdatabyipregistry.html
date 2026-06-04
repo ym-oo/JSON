@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch - IP Registry</title>
+
+    <style type="text/css">
+        body{
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container{
+            width: 300px;
+            background-color: #f4f4f4;
+            padding: 10px;
+
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="display" id="display"></div>
+        <button type="button" id="btn">Click Me</button>
+    </div>
+
+
+    <script type="text/javascript">
+
+        const getdisplay = document.getElementById('display');
+        const getbtn = document.getElementById("btn");
+
+        getbtn.addEventListener('click',function(){
+            loaddata();
+        });
+
+        function loaddata(){
+            // console.log('hi');
+
+            const key = `ira_exr0OeoB6ft1LqAKos0xMAlehGzmgI4R06d2`
+            const uri = `https://api.ipregistry.co?key=${key}`;
+
+                fetch(uri).then(function(response){
+                    return response.json();
+                }).then(function(data){
+                    let html = `
+                            <ul>
+                                <li>External IP = ${data.ip}</li>
+                                <li>Current Device = ${data.user_agent.device.brand}</li>
+                                <li>Operation  System = ${data.user_agent.os.name}</li>
+                                <li>Load by = ${data.user_agent.type}</li>
+                                <li>City = ${data.location.city}</li>
+                                <li>Local Currency = ${data.currency.code}</li>
+                                <li>Time Zone = ${data.time_zone.id}</li>
+                                
+                            </ul>
+                            `;
+                    getdisplay.innerHTML = html;
+                    
+                }).catch(function(err){
+                    console.log(err);
+                }); 
+            }
+
+    </script>
+    
+</body>
+</html>
+
+<!-- IP
+
+Local IP
+    (i) Dynamic IP
+    (ii) Fixed IP / Static IP
+
+External IP
+    (i) Public IP / Dynamic IP
+    (ii) Fixed IP / Static IP -->

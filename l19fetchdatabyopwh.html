@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP request by AJAX - Open Weather Map</title>
+</head>
+<body>
+
+
+    <script type="text/javascript">
+
+        const lattitude = "16.823178502707627";
+        const longitude = "96.18157703984478";
+        const key = "c48d6099dd7b4c2e8d7b117c1abcb2e9";
+        let uri = `https://api.openweathermap.org/data/2.5/weather?lat=${lattitude}&lon=${longitude}&appid=c48d6099dd7b4c2e8d7b117c1abcb2e9`;
+
+        // console.log(uri);
+
+        fetch(uri).then(function(response){
+            // console.log(uri);
+            return response.json();
+        }).then(function(data){
+            console.log(data);
+            console.log(data.weather);  // dot notation
+            console.log(data.weather[0].main);  // dot notation
+            console.log(data.weather[0]["main"]);   // bracket notation
+
+
+            console.log(data.wind.speed);   // dot notation
+            console.log(data.wind["speed"]);    // bracket notation
+            console.log(data["wind"]["speed"]); // bracket notation
+
+            console.log(data.name);
+            console.log(data["name"]);
+        }).catch(err=>console.log(err));
+
+
+        
+        // dot notation
+        // bracket notation
+                    
+        // console.log(result);
+        // console.log(result.weather);  // dot notation
+        // console.log(result.weather[0].main);  // dot notation
+        // console.log(result.weather[0]["main"]);   // bracket notation
+
+
+        // console.log(result.wind.speed);   // dot notation
+        // console.log(result.wind["speed"]);    // bracket notation
+        // console.log(result["wind"]["speed"]); // bracket notation
+
+        // console.log(result.name);
+        // console.log(result["name"]);
+
+
+ 
+
+    </script>
+    
+</body>
+</html>

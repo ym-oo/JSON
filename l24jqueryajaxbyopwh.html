@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP request by AJAX - Open Weather Map</title>
+</head>
+<body>
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" type="text/javascript"></script>
+    <script type="text/javascript">
+
+        const lattitude = "16.823178502707627";
+        const longitude = "96.18157703984478";
+        const key = "c48d6099dd7b4c2e8d7b117c1abcb2e9";
+        let uri = `https://api.openweathermap.org/data/2.5/weather?lat=${lattitude}&lon=${longitude}&appid=c48d6099dd7b4c2e8d7b117c1abcb2e9`;
+
+
+        $.ajax({
+            method:"GET",
+            url:uri,
+            dataType:'json'
+        }).done((data)=>{
+            console.log(data);
+            console.log(data.weather);  // dot notation
+            console.log(data.weather[0].main);  // dot notation
+            console.log(data.weather[0]["main"]);   // bracket notation
+
+
+            console.log(data.wind.speed);   // dot notation
+            console.log(data.wind["speed"]);    // bracket notation
+            console.log(data["wind"]["speed"]); // bracket notation
+
+            console.log(data.name);
+            console.log(data["name"]);
+        
+        }).fail(()=>{
+            console.log('Error');
+        });
+
+        
+    </script>
+    
+</body>
+</html>

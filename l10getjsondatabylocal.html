@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP request by AJAX</title>
+</head>
+<body>
+
+
+    <script type="text/javascript">
+
+
+        // AJAX (Asynchronous Javascript and XML)
+
+        let xmlhttp = new XMLHttpRequest();
+
+        xmlhttp.open("Get","l10sampledata.json",false);
+        xmlhttp.send();
+
+        // console.log(xmlhttp);
+
+        let result;
+
+        if(xmlhttp.readyState === 4 && xmlhttp.status === 200){
+            // const result = xmlhttp;
+            // console.log(result);
+
+            result = xmlhttp.responseText;
+            // console.log(result);
+            // console.log(typeof result);
+        }
+
+        // console.log(result);
+
+        result=JSON.parse(result);
+        // console.log(result);
+
+
+        
+        // dot notation
+        // bracket notation
+                    
+        console.log(result);
+        console.log(result.weather);  // dot notation
+        console.log(result.weather[0].main);  // dot notation
+        console.log(result.weather[0]["main"]);   // bracket notation
+
+
+        console.log(result.wind.speed);   // dot notation
+        console.log(result.wind["speed"]);    // bracket notation
+        console.log(result["wind"]["speed"]); // bracket notation
+                    
+
+    </script>
+    
+</body>
+</html>

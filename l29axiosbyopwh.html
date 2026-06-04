@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axios - Open Weather Map</title>
+
+    <style type="text/css">
+        body{
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container{
+            width: 300px;
+            background-color: #f4f4f4;
+            padding: 10px;
+
+        }
+
+
+    </style>
+
+    
+</head>
+<body>
+
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+    <script type="text/javascript">
+
+        // =>axios
+
+        // axios.get(url).then(callbackfunction)
+        // .catch(err=>console.log(err));
+
+        const lattitude = "16.823178502707627";
+        const longitude = "96.18157703984478";
+        const key = "c48d6099dd7b4c2e8d7b117c1abcb2e9";
+        let uri = `https://api.openweathermap.org/data/2.5/weather?lat=${lattitude}&lon=${longitude}&appid=c48d6099dd7b4c2e8d7b117c1abcb2e9`;
+
+     
+
+
+        axios({
+            method:'GET',
+            url:uri
+        }).then((response)=>{
+            console.log(response.data);
+            console.log(response.data.weather);  // dot notation
+            console.log(response.data.weather[0].main);  // dot notation
+            console.log(response.data.weather[0]["main"]);   // bracket notation
+
+
+            console.log(response.data.wind.speed);   // dot notation
+            console.log(response.data.wind["speed"]);    // bracket notation
+            console.log(response.data["wind"]["speed"]); // bracket notation
+
+            console.log(response.data.name);
+            console.log(response.data["name"]);
+        }).catch(err=>{
+            console.log(err);
+        });
+
+        
+    </script>
+    
+</body>
+</html>

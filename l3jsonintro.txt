@@ -1,0 +1,29 @@
+=> JSON (JavaScript Object Notation)
+
+=>JSON
+JavaScript Object Notation
+Light-weighted
+Does not support comments and namespaced
+NoSQL database like MongoDB use JSON formats
+
+=> JSON
+Need to enclose name of key within double quotes(Should not use single quotes)
+But can use single quotes to enclose key namespaced
+
+JSON vs XML
+JOSN is more consise/lightweight/easytounderstand
+XML is more text longer and look more complex
+
+=> JSON Syntax Rules
+JSON data to written inside curly braces
+Data is represented as key value pairs
+keys and values should be enclose in double quotes
+key and value should be sparated by colon (:)
+Comma (,) is used tp separated data
+
+=>Data types of JSONstring
+number
+string
+booleab
+null
+array

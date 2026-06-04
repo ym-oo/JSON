@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Ajax - Local</title>
+
+    
+</head>
+<body>
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        // => $.ajax()
+        // $,ajax({
+        //     meth :"".
+        //     url:url,
+        //     dataType:'json' //text
+        // }).done((data)=>{
+        //     output
+        // }).fail(()=>{
+        //     error
+        // })
+
+        const url = "./l5simple.json";
+
+        // Method 1
+        // $.ajax({
+        //     method:"GET",
+        //     url:url,
+        //     dataType:'json'
+        // }).done((data)=>{
+        //     console.log(data.firstname,data.lastname);
+        //     console.log(data.remark);
+        //     console.log(data.holiday[0]);
+        //     console.log(data.qualify[0]["subject"], data.qualify[0]["mark"]);
+        
+        // }).fail(()=>{
+        //     console.log('Error');
+        // });
+            
+        // Method 2
+
+        // $.ajax({
+        //     method:'GET',
+        //     url:url,
+        //     dataType:'json',
+        //     success:(getdata)
+        // });
+
+        // function getdata(data,status,xhr){
+        //     console.log(data.firstname,data.lastname);
+
+        //         // console.log(data);
+        //         // console.log(typeof data);    // object
+
+        //         console.log(status);    // success
+
+        //         console.log(xhr);
+        //         console.log(xhr.status);    // 200
+
+
+        //         console.log(data.remark);
+        //         console.log(data.holiday[0]);
+        //         console.log(data.qualify[0]["subject"], data.qualify[0]["mark"]);
+        // }
+
+        // Method 3 (Short Hand)
+
+        // $.get(url,output);
+
+        // function output(data){
+        //     console.log(data);
+        //     console.log(data.firstname, data.lastname);
+        // }
+
+        //Method 4
+
+        // $.getJSON(url,{
+        //     format:'json'   //text
+        // }).done((data)=>{
+        //     output
+        // }).fail(()=>{
+        //     error
+        // }).always(function(){
+                // your execute code are here
+        // });
+
+        $.getJSON(url,{
+            format:'json'   //text
+        }).done(function(data){
+            console.log(data);
+            console.log(data.firstname);
+        }).fail(()=>{
+            console.log(error);
+        }).always(function(){
+            console.log('bye bye');
+        });
+
+        
+    </script>
+    
+</body>
+</html>
